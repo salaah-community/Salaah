@@ -23,7 +23,8 @@ html{
     scroll-behavior: smooth;
 }
 ::selection{
-    background: #a00f;
+    background: #BCA8D6;
+    color: #000000;
 }
 
 ::-webkit-scrollbar{

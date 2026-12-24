@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
 import "../styles/Opportunity.css";
-import TabComponent from "../components/TabComponent.jsx";
+import CareerTrack from "../components/careerTrack/CareerTrack.jsx";
 
 
 const Opportunity = () => {
@@ -11,20 +11,20 @@ const Opportunity = () => {
     <div>
       <Navbar />
       <motion.div
-        initial={{ y: 310 }}
-        animate={{ y: 0 }}
-        transition={{ ease: [0.6, 0.01, -0.05, 0.9], duration: 1 }}
+        initial={{ opacity: 0, y: 80 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ ease: [0.6, 0.01, -0.05, 0.9], duration: 0.9 }}
       >
         <div className="container container-top cards-top-head">
           <h1
             className="Ultrabold comp"
-            style={{ marginTop: "1rem", marginBottom: "7rem" }}
+            style={{ marginTop: "1rem", marginBottom: "3.5rem" }}
           >
             Opportunities
           </h1>
-          <TabComponent />
+          <CareerTrack />
         </div>
-      </motion.div>      
+      </motion.div>
       <br /><br />
       <hr style={{width: '80vw', margin: 'auto'}}/>
       <Footer />
