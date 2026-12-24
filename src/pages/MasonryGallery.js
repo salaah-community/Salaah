@@ -16,7 +16,31 @@ import one from "../assets/car1.jpg";
 import two from "../assets/car2.jpg";
 import three from "../assets/car3.jpg";
 import four from "../assets/car4.jpg";
+import pod3 from "../assets/podcast/pod3.jpg";
+import pod5 from "../assets/podcast/pod5.jpg";
+import talkPoster from "../assets/me.png";
 // import AnimatedCursor from "react-animated-cursor";
+
+const loadFolder = (ctx, startId, title) =>
+  ctx.keys().map((key, i) => ({
+    id: startId + i,
+    img: ctx(key),
+    title,
+    likes: 0,
+  }));
+
+const podcastImages = loadFolder(
+  require.context("../assets/podcast", false, /\.(jpe?g|png)$/),
+  2000,
+  "Podcast 2026"
+);
+const meetGreetImages = loadFolder(
+  require.context("../assets/meetgreet", false, /\.(jpe?g|png)$/),
+  4000,
+  "Meet and Greet"
+);
+
+const newImages = [...meetGreetImages, ...podcastImages];
 
 const itemData = [
   {
@@ -235,12 +259,15 @@ const itemData = [
   },
 ];
 
+const carouselImages = [random, three, four, one, two, pod3, pod5];
+
 const MasonryGallery = () => {
 
   const [count, setCount] = useState(0);
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
   const [isActive, setIsActive] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
 
   return (
     <>
@@ -276,23 +303,47 @@ const MasonryGallery = () => {
           modules={[EffectFade, Autoplay, Pagination, Navigation]}
           className="mySwiper car__head"
         >
-          <SwiperSlide>
-            <img className="swiper-images" src={random} alt="" loading="lazy"/>
-          </SwiperSlide>
-          <SwiperSlide>
-            <img className="swiper-images" src={three} alt="" loading="lazy"/>
-          </SwiperSlide>
-          <SwiperSlide>
-            <img className="swiper-images" src={four} alt="" loading="lazy"/>
-          </SwiperSlide>
-          <SwiperSlide>
-            <img className="swiper-images" src={one} alt="" loading="lazy"/>
-          </SwiperSlide>
-          <SwiperSlide>
-            <img className="swiper-images" src={two} alt="" loading="lazy"/>
-          </SwiperSlide>
+          {carouselImages.map((src, i) => (
+            <SwiperSlide key={i}>
+              <img
+               className={`swiper-images ${src === pod3 ? "pos-low" : ""} ${src === pod5 ? "pos-stage" : ""}`}
+                src={src}
+                alt={`Salaah event ${i + 1}`}
+                loading="lazy"
+              />
+            </SwiperSlide>
+          ))}
         </Swiper>
       </motion.div>
+      <h1
+  className="Ultrabold gallery"
+  style={{ marginTop: "6rem", marginBottom: "2rem" }}
+>
+  Senior Insight Talk Show
+</h1>
+
+<div className="talk-card" onClick={() => setVideoOpen(true)}>
+  <img
+    src={talkPoster}
+    alt="Senior Insight Talk Show with Mayank Srivastava"
+    loading="lazy"
+  />
+  <div className="talk-play">▶</div>
+</div>
+
+{videoOpen && (
+  <div className="video-modal" onClick={() => setVideoOpen(false)}>
+    <div className="video-modal-box" onClick={(e) => e.stopPropagation()}>
+      <button className="video-close" onClick={() => setVideoOpen(false)}>✕</button>
+      <iframe
+        src="https://drive.google.com/file/d/1i1wVmfrXCxxpMq2WKSXtPb1AriUfqtnE/preview"
+        title="Senior Insight Talk Show"
+        allow="autoplay; fullscreen"
+        allowFullScreen
+      ></iframe>
+    </div>
+  </div>
+)}
       <h1
         className="Ultrabold gallery"
         style={{ marginTop: "6rem", marginBottom: "4rem" }}
@@ -304,7 +355,7 @@ const MasonryGallery = () => {
           columns={{ xs: 1, sm: 2, md: 2, lg: 3, xl: 3 }}
           spacing={{ xs: 1, sm: 2, md: 3 }}
         >
-          {itemData.map((item, index) => (
+         {[...newImages, ...itemData].map((item, index) => (
             <div key={index}>
               <div className="cards-gallery" >
                 <img               
@@ -313,6 +364,7 @@ const MasonryGallery = () => {
                   alt={item.title}
                   loading="lazy"
                   className="all__img cards-gallery-img"
+                  onLoad={() => window.dispatchEvent(new Event("resize"))}
                   onClick={handleOpen}
                   style={{
                     borderBottomLeftRadius: 4,
