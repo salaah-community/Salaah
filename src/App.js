@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from './pages/Home.js';
 import MasonryGallery from './pages/MasonryGallery';
 import Opportunity from './pages/Opportunity';
+import OrganizationDetails from './components/careerTrack/OrganizationDetails';
 import ContactUs from './pages/ContactUs';
 import Faq from './pages/Faq';
 import Team from './pages/Team/Team'
@@ -25,6 +26,7 @@ function App() {
           <Route path='/gallery' element={<MasonryGallery />} />
           <Route path='/team' element={<Team />} />
           <Route path='/opportunities' element={<Opportunity />} />
+          <Route path='/opportunities/:category/:slug' element={<OrganizationDetails />} />
           <Route path='/contact' element={<ContactUs />} />
           <Route path='/faq' element={<Faq />} />
           <Route path='/company/:slug' element={<SinglePost />} />
