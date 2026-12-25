@@ -13,7 +13,8 @@ const OrganizationLogo = ({
 }) => {
   const [hasError, setHasError] = useState(false);
 
-  const initials = name
+  const safeName = name || "";
+  const initials = safeName
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)

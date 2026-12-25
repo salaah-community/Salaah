@@ -2,10 +2,17 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FiArrowUpRight } from "react-icons/fi";
+import { CATEGORIES } from "../../data/careerTrackData";
 import OrganizationLogo from "./OrganizationLogo";
 
-const OrganizationCard = ({ organization, index }) => {
+const CATEGORY_LABELS = Object.fromEntries(
+  CATEGORIES.map((cat) => [cat.id, cat.label])
+);
+
+const OrganizationCard = ({ organization, index, matchSummary }) => {
   const roleCount = organization.roles?.length || 0;
+  const categoryLabel =
+    CATEGORY_LABELS[organization.category] || organization.category;
 
   return (
     <motion.div
@@ -32,12 +39,30 @@ const OrganizationCard = ({ organization, index }) => {
               accentColor={organization.accentColor}
             />
             <div className="ct-card-titles">
-              <h2 className="ct-card-name">{organization.name}</h2>
-              <span className="ct-card-industry">{organization.industry}</span>
+              <h2 className="ct-card-name" title={organization.name}>
+                {organization.name}
+              </h2>
+              <div className="ct-card-tags">
+                <span className="ct-card-tag ct-card-tag--category">
+                  {categoryLabel}
+                </span>
+                <span
+                  className="ct-card-tag ct-card-tag--industry"
+                  title={organization.industry}
+                >
+                  <span className="ct-card-tag-text">
+                    {organization.industry}
+                  </span>
+                </span>
+              </div>
             </div>
           </div>
 
           <p className="ct-card-desc">{organization.shortDescription}</p>
+
+          {matchSummary && (
+            <div className="ct-card-match">{matchSummary}</div>
+          )}
 
           <div className="ct-card-footer">
             <span className="ct-card-roles-count">

@@ -15,7 +15,7 @@ const Opportunity = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ ease: [0.6, 0.01, -0.05, 0.9], duration: 0.9 }}
       >
-        <div className="container container-top cards-top-head">
+        <div className="ct-page-container container-top cards-top-head">
           <h1
             className="Ultrabold comp"
             style={{ marginTop: "1rem", marginBottom: "3.5rem" }}
@@ -26,7 +26,7 @@ const Opportunity = () => {
         </div>
       </motion.div>
       <br /><br />
-      <hr style={{width: '80vw', margin: 'auto'}}/>
+      <hr style={{ width: '80vw', margin: 'auto' }} />
       <Footer />
     </div>
   );

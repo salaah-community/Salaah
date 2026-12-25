@@ -1,5 +1,20 @@
 /* Career Track & Organization Details styles — aligned with Salaah dark theme */
 
+.ct-page-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 3rem);
+  overflow-x: clip;
+}
+
+.ct-page-title {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.15;
+  text-align: center;
+  margin-top: 0.75rem;
+  margin-bottom: 2rem;
+}
+
 .career-track {
   width: 100%;
   margin-bottom: 4rem;
@@ -12,28 +27,38 @@
 
 .ct-tablist {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 1.25rem;
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  gap: clamp(0.15rem, 1.4vw, 1.25rem);
   border-bottom: 1px solid rgba(188, 168, 214, 0.2);
   padding-bottom: 0.25rem;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ct-tablist::-webkit-scrollbar {
+  display: none;
 }
 
 .ct-tab {
   position: relative;
+  flex-shrink: 0;
+  white-space: nowrap;
   background: transparent;
   border: none;
   color: rgba(255, 255, 255, 0.65);
   font-family: "Poppins", sans-serif;
-  font-size: 1rem;
+  font-size: clamp(0.72rem, 1.5vw, 1rem);
   font-weight: 500;
-  padding: 0.75rem 1.1rem;
+  padding: clamp(0.5rem, 1vw, 0.75rem) clamp(0.32rem, 1.3vw, 1.1rem);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: clamp(0.22rem, 0.6vw, 0.45rem);
   transition: color 250ms ease;
-  min-block-size: 44px;
+  min-block-size: 40px;
 }
 
 .ct-tab:hover {
@@ -51,11 +76,12 @@
 }
 
 .ct-tab-count {
-  font-size: 0.75rem;
-  padding: 0.15rem 0.5rem;
+  font-size: clamp(0.62rem, 0.9vw, 0.75rem);
+  padding: clamp(0.08rem, 0.2vw, 0.15rem) clamp(0.32rem, 0.6vw, 0.5rem);
   border-radius: 999px;
   background: rgba(188, 168, 214, 0.14);
   color: var(--color-green);
+  line-height: 1.2;
 }
 
 .ct-tab-underline {
@@ -70,47 +96,83 @@
 
 .ct-category-meta {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 1.25rem;
   margin-top: 1.5rem;
 }
 
 .ct-category-tagline {
   font-family: "Poppins", sans-serif;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: clamp(0.92rem, 1.1vw, 1.02rem);
   line-height: 1.65;
+  text-align: center;
   max-width: 68ch;
+  margin-inline: auto;
 }
 
-/* Search Filter */
+/* Full-width Search Filter */
 .ct-search-box {
   position: relative;
-  min-inline-size: min(100%, 280px);
-  flex: 0 1 320px;
+  width: 100%;
 }
 
 .ct-search-icon {
   position: absolute;
-  left: 0.95rem;
+  left: clamp(0.9rem, 1.5vw, 1.15rem);
   top: 50%;
   transform: translateY(-50%);
   color: var(--color-green);
   pointer-events: none;
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
 }
 
 .ct-search-input {
   width: 100%;
-  padding: 0.7rem 1rem 0.7rem 2.6rem;
-  border-radius: 10px;
-  border: 1px solid rgba(188, 168, 214, 0.28);
-  background: rgba(255, 255, 255, 0.04);
+  min-block-size: clamp(44px, 5vw, 52px);
+  padding: clamp(0.65rem, 1.1vw, 0.9rem) clamp(1rem, 1.6vw, 1.25rem) clamp(0.65rem, 1.1vw, 0.9rem) clamp(2.45rem, 3.1vw, 2.95rem);
+  border-radius: 12px;
+  border: 1px solid rgba(188, 168, 214, 0.35);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
   color: #ffffff;
   font-family: "Poppins", sans-serif;
-  font-size: 0.9rem;
-  transition: border-color 250ms ease, background-color 250ms ease;
+  font-size: clamp(0.86rem, 1.05vw, 0.96rem);
+  transition: border-color 250ms ease, background-color 250ms ease, box-shadow 250ms ease;
+}
+
+.ct-search-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  background: rgba(77, 181, 255, 0.08);
+  border: 1px solid rgba(77, 181, 255, 0.25);
+  font-family: "Poppins", sans-serif;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ct-search-clear-btn {
+  background: transparent;
+  border: 1px solid rgba(188, 168, 214, 0.4);
+  color: var(--color-green);
+  border-radius: 8px;
+  padding: 0.3rem 0.75rem;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.ct-search-clear-btn:hover {
+  background: rgba(188, 168, 214, 0.16);
+  color: #ffffff;
 }
 
 .ct-search-input::placeholder {
@@ -120,7 +182,121 @@
 .ct-search-input:focus {
   outline: none;
   border-color: var(--color-green);
-  background: rgba(188, 168, 214, 0.07);
+  background: rgba(188, 168, 214, 0.08);
+  box-shadow: 0 0 0 3px rgba(188, 168, 214, 0.16);
+}
+
+.ct-search-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.ct-suggestion-label {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.55);
+  margin-right: 0.25rem;
+}
+
+.ct-suggestion-chip {
+  height: 28px;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(188, 168, 214, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: "Poppins", sans-serif;
+  font-size: 0.76rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease;
+}
+
+.ct-suggestion-chip:hover,
+.ct-suggestion-chip:focus-visible {
+  border-color: var(--color-green);
+  background: rgba(188, 168, 214, 0.14);
+  color: #ffffff;
+  outline: none;
+}
+
+.ct-company-suggestions {
+  margin-top: 0.65rem;
+  border-radius: 12px;
+  border: 1px solid rgba(188, 168, 214, 0.28);
+  background: rgba(16, 16, 22, 0.96);
+  overflow: hidden;
+}
+
+.ct-company-suggestions-header {
+  padding: 0.5rem 0.9rem;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.58);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ct-company-suggestion-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ct-company-suggestion-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  text-decoration: none;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.86rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background-color 180ms ease;
+}
+
+.ct-company-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.ct-company-suggestion-item:hover,
+.ct-company-suggestion-item:focus-visible {
+  background: rgba(188, 168, 214, 0.12);
+  outline: none;
+}
+
+.ct-company-suggestion-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  min-inline-size: 0;
+}
+
+.ct-company-suggestion-name {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.ct-company-suggestion-reason {
+  font-size: 0.78rem;
+  color: #bfe4ff;
+}
+
+.ct-company-suggestion-cat {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(188, 168, 214, 0.14);
+  color: var(--color-green);
 }
 
 /* Responsive Organization Grid */
@@ -212,26 +388,58 @@
 
 .ct-card-titles {
   min-inline-size: 0;
+  flex: 1;
 }
 
 .ct-card-name {
   font-family: "NeueMachinaReg", sans-serif;
-  font-size: 1.3rem;
+  font-size: 1.28rem;
   font-weight: 600;
   color: #ffffff;
   line-height: 1.25;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.4rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.ct-card-industry {
+.ct-card-tags {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.4rem;
+  min-inline-size: 0;
+  max-width: 100%;
+}
+
+.ct-card-tag {
+  height: 26px;
+  padding: 0 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ct-card-tag--category {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: #bfe4ff;
+  background: rgba(77, 181, 255, 0.12);
+  border: 1px solid rgba(77, 181, 255, 0.3);
+}
+
+.ct-card-tag--industry {
   display: inline-block;
-  font-size: 0.76rem;
+  line-height: 24px;
+  min-inline-size: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--color-green);
   background: rgba(188, 168, 214, 0.12);
   border: 1px solid rgba(188, 168, 214, 0.25);
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  line-height: 1.35;
 }
 
 .ct-card-desc {
@@ -655,8 +863,7 @@
     padding: 1.25rem;
   }
 
-  .ct-tab {
-    padding: 0.6rem 0.75rem;
-    font-size: 0.9rem;
+  .ct-tablist {
+    justify-content: space-between;
   }
 }

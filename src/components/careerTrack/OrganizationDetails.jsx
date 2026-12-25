@@ -59,7 +59,7 @@ const OrganizationDetails = () => {
       <Navbar />
 
       <motion.main
-        className="container od-main"
+        className="ct-page-container od-main"
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ ease: [0.6, 0.01, -0.05, 0.9], duration: 0.7 }}
@@ -159,14 +159,14 @@ const OrganizationDetails = () => {
                   <dt>Required Qualifications</dt>
                   <dd>
                     {organization.eligibility?.qualifications ||
-                      "Not specified centrally — check the official careers portal."}
+                      "Not specified centrally; check the official careers portal."}
                   </dd>
                 </div>
                 <div className="od-kv-item">
                   <dt>Eligible Degrees / Streams</dt>
                   <dd>
                     {organization.eligibility?.eligibleBranches ||
-                      "Varies by role — see individual job postings."}
+                      "Varies by role; see individual job postings."}
                   </dd>
                 </div>
                 <div className="od-kv-item">

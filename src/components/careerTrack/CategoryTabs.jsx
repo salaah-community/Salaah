@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { FiSearch } from "react-icons/fi";
+import { FiArrowUpRight, FiSearch } from "react-icons/fi";
 
 const CategoryTabs = ({
   categories,
@@ -9,6 +10,8 @@ const CategoryTabs = ({
   countsByCategory,
   searchQuery,
   onSearchChange,
+  smartSuggestions = [],
+  companySuggestions = [],
 }) => {
   const tabRefs = useRef([]);
   const activeMeta =
@@ -55,9 +58,6 @@ const CategoryTabs = ({
               onKeyDown={(e) => handleKeyDown(e, index)}
             >
               <span>{category.label}</span>
-              <span className="ct-tab-count">
-                {countsByCategory[category.id] ?? 0}
-              </span>
               {isActive && (
                 <motion.span
                   layoutId="activeCategoryUnderline"
@@ -79,11 +79,68 @@ const CategoryTabs = ({
             type="search"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder={`Search ${activeMeta.label.toLowerCase()} or roles...`}
-            aria-label={`Search ${activeMeta.label} organizations or roles`}
+            placeholder="Search companies, roles, skills, or tags..."
+            aria-label="Search organizations by company, skill, programming language, role, or tag"
             className="ct-search-input"
           />
         </div>
+
+        {searchQuery.trim() && smartSuggestions.length > 0 && (
+          <div className="ct-search-suggestions" aria-label="Search suggestions">
+            <span className="ct-suggestion-label">Filter by:</span>
+            {smartSuggestions.map((item) => (
+              <button
+                key={`${item.kind}-${item.label}`}
+                type="button"
+                className="ct-suggestion-chip"
+                onClick={() => onSearchChange(item.label)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {searchQuery.trim() && companySuggestions.length > 0 && (
+          <div
+            className="ct-company-suggestions"
+            aria-label="Matching company suggestions"
+          >
+            <div className="ct-company-suggestions-header">
+              Suggested Organizations
+            </div>
+            <div className="ct-company-suggestion-list">
+              {companySuggestions.map((item) => (
+                <Link
+                  key={`${item.category}-${item.slug}`}
+                  to={`/opportunities/${item.category}/${item.slug}`}
+                  className="ct-company-suggestion-item"
+                >
+                  <div className="ct-company-suggestion-main">
+                    <span className="ct-company-suggestion-name">
+                      {item.name}
+                    </span>
+                    <span className="ct-company-suggestion-reason">
+                      {item.reason}
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "0.45rem",
+                    }}
+                  >
+                    <span className="ct-company-suggestion-cat">
+                      {item.categoryLabel}
+                    </span>
+                    <FiArrowUpRight aria-hidden="true" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

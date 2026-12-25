@@ -57,9 +57,17 @@ const OrganizationGrid = ({
       transition={{ ease: [0.6, 0.01, -0.05, 0.9], duration: 0.6 }}
       className="ct-grid"
     >
-      {organizations.map((org, index) => (
-        <OrganizationCard key={org.slug} organization={org} index={index} />
-      ))}
+      {organizations.map((item, index) => {
+        const org = item.organization || item;
+        return (
+          <OrganizationCard
+            key={org.slug}
+            organization={org}
+            matchSummary={item.matchSummary}
+            index={index}
+          />
+        );
+      })}
     </motion.div>
   );
 };
